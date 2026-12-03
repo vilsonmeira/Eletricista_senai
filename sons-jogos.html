@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071a35">
+<title>Central de Sons & Jogos | VM Soluções Elétricas</title>
+<style>
+:root{font-family:system-ui,Arial,sans-serif;color:#f7fbff;background:#071a35}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#164477,#071a35 65%);min-height:100vh}
+header{text-align:center;padding:22px 14px;background:linear-gradient(120deg,#06152b,#0b3470);border-bottom:4px solid #ffc928}
+header h1{margin:4px 0;font-size:clamp(23px,5vw,36px)}header p{margin:0;color:#dbeafe}
+main{max-width:1050px;margin:auto;padding:16px;display:grid;gap:15px}
+.card{background:#f7f2e8;color:#102b50;border:3px solid #ffc928;border-radius:18px;padding:16px;box-shadow:0 5px 0 #031126}
+h2{margin:0 0 6px;color:#075eb1}.muted{color:#4b6079;font-size:13px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+button,select{font:inherit;font-weight:800;border:2px solid #092653;border-radius:12px;padding:10px 13px;background:linear-gradient(#ffdf63,#f5ad00);color:#10294a;cursor:pointer}
+button:active{transform:translateY(2px)}button.secondary{background:linear-gradient(#eaf4ff,#a9c9e9)}
+.sound-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:12px;margin-top:14px}
+.sound{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:126px;border-radius:20px;background:linear-gradient(145deg,#0d4a86,#071a35);color:white;border:3px solid #ffc928;box-shadow:0 5px 0 #031126;padding:10px}
+.sound .emoji{font-size:36px}.sound strong{font-size:12px;text-align:center;line-height:1.25}
+.sound.active{outline:4px solid #3bd17f}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}.controls label{font-size:13px;font-weight:800}
+input[type=range]{accent-color:#0876d8}
+.game-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+.game-tile{background:#fff;border:2px solid #174477;border-radius:14px;padding:14px}
+.game-tile h3{margin:0 0 5px;color:#075eb1}.game-tile p{font-size:13px;color:#4b6079}
+.game-result{margin-top:10px;padding:12px;border-radius:12px;background:#e8f1fb;border:2px solid #174477;min-height:48px;font-weight:800}
+footer{text-align:center;padding:8px 12px 28px;color:#dbeafe;font-size:12px}
+@media(max-width:500px){main{padding:11px}.card{padding:13px}.sound-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.sound{min-height:112px;padding:7px}.sound .emoji{font-size:30px}.sound strong{font-size:11px}}
+</style>
+</head>
+<body>
+<header><div style="font-size:36px">🔊🚗</div><h1>VM SOLUÇÕES ELÉTRICAS</h1><p>Central de Sons, Buzinas e Jogos</p></header>
+<main>
+<section class="card">
+ <div class="toolbar"><div><h2>🔊 Central de buzinas e vozes</h2><div class="muted">Toque nos botões redondos para ouvir. Os efeitos são gerados no aparelho; as falas usam voz sintetizada disponível no navegador.</div></div><button class="secondary" id="stop">■ PARAR TUDO</button></div>
+ <div class="controls"><label for="volume">Volume</label><input id="volume" type="range" min="0" max="100" value="65"><label for="voice">Voz</label><select id="voice"><option value="male">Masculina</option><option value="female">Feminina</option></select></div>
+ <div class="sound-grid" id="sounds">
+  <button class="sound" data-sound="horn"><span class="emoji">📯</span><strong>Buzina de carro</strong></button>
+  <button class="sound" data-sound="truck"><span class="emoji">🚛</span><strong>Buzina caminhão</strong></button>
+  <button class="sound" data-sound="short"><span class="emoji">🚕</span><strong>Buzina curta</strong></button>
+  <button class="sound" data-sound="air"><span class="emoji">📣</span><strong>Buzina a ar</strong></button>
+  <button class="sound" data-sound="siren"><span class="emoji">🚨</span><strong>Sirene</strong></button>
+  <button class="sound" data-sound="laugh"><span class="emoji">😂</span><strong>Risada divertida</strong></button>
+  <button class="sound" data-sound="goal"><span class="emoji">⚽</span><strong>Narrador: É gol!</strong></button>
+  <button class="sound" data-sound="friends"><span class="emoji">🎙️</span><strong>Bem amigos, começou!</strong></button>
+  <button class="sound" data-sound="finished"><span class="emoji">🏁</span><strong>Terminou! Fim de jogo!</strong></button>
+  <button class="sound" data-sound="attention"><span class="emoji">📢</span><strong>Atenção, pessoal!</strong></button>
+  <button class="sound" data-sound="cow"><span class="emoji">🐄</span><strong>Vaca (voz divertida)</strong></button>
+  <button class="sound" data-sound="cheer"><span class="emoji">👏</span><strong>Comemoração</strong></button>
+ </div>
+ <p class="muted">As falas são originais, em voz sintética genérica. Não reproduzem nem imitam a voz de Galvão Bueno ou de outra pessoa real. Para usar gravações de pessoas famosas, é necessário ter autorização dos titulares.</p>
+</section>
+<section class="card">
+ <h2>🎮 Jogos rápidos de sons</h2><div class="muted">Brinque sozinho e tente bater sua pontuação.</div>
+ <div class="game-grid">
+  <article class="game-tile"><h3>🧠 Adivinhe o som</h3><p>Ouça um efeito e escolha qual foi reproduzido.</p><button id="quizStart">COMEÇAR DESAFIO</button><div id="quiz" class="game-result">Pronto para jogar?</div><div id="quizChoices" class="controls"></div></article>
+  <article class="game-tile"><h3>⚡ Reflexo rápido</h3><p>Espere o sinal verde e toque no botão o mais rápido possível.</p><button id="reflexStart">INICIAR REFLEXO</button><button id="reflexHit" class="secondary" disabled>TOCAR AGORA!</button><div id="reflex" class="game-result">Seu melhor tempo aparecerá aqui.</div></article>
+ </div>
+</section>
+<section class="toolbar"><a href="./index.html" style="color:#fff;font-weight:800">← Voltar ao painel elétrico</a><a href="./game.html" style="color:#fff;font-weight:800">Abrir jogo 3D →</a></section>
+</main><footer>VM Soluções Elétricas • Sons recreativos e jogos educativos</footer>
+<script>
+let ctx=null,activeNodes=[],stopTimer=null;const $=id=>document.getElementById(id);
+function stopAll(){if(stopTimer)clearTimeout(stopTimer);activeNodes.forEach(n=>{try{n.stop?.()}catch(e){}try{n.disconnect?.()}catch(e){}});activeNodes=[];if('speechSynthesis'in window)speechSynthesis.cancel();document.querySelectorAll('.sound').forEach(b=>b.classList.remove('active'))}
+function audio(){if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();return ctx}
+function tone(freq,duration,wave='sawtooth',when=0,gain=.22,endFreq=null){const c=audio(),o=c.createOscillator(),g=c.createGain();o.type=wave;o.frequency.setValueAtTime(freq,c.currentTime+when);if(endFreq)o.frequency.exponentialRampToValueAtTime(endFreq,c.currentTime+when+duration);g.gain.setValueAtTime(0,c.currentTime+when);g.gain.linearRampToValueAtTime(gain*(Number($('volume').value)/100),c.currentTime+when+.025);g.gain.setValueAtTime(gain*(Number($('volume').value)/100),c.currentTime+when+Math.max(.03,duration-.05));g.gain.linearRampToValueAtTime(0,c.currentTime+when+duration);o.connect(g);g.connect(c.destination);o.start(c.currentTime+when);o.stop(c.currentTime+when+duration+.02);activeNodes.push(o,g)}
+const phrases={goal:'Ééé gol! Que jogada incrível! É festa!',friends:'Bem amigos, a diversão vai começar!',finished:'Terminou! Fim de jogo! Valeu, pessoal!',attention:'Atenção, pessoal! Todo mundo preparado?',laugh:'Ha ha ha! Essa foi boa!',cow:'Muuu! Muuu!',cheer:'Aêêê! Muito bem! Palmas para você!'};
+function speak(key){if(!('speechSynthesis'in window)){alert('A leitura de voz não está disponível neste navegador.');return}stopAll();const u=new SpeechSynthesisUtterance(phrases[key]);const voices=speechSynthesis.getVoices();const pt=voices.filter(v=>v.lang&&v.lang.toLowerCase().startsWith('pt'));const want=$('voice').value;const chosen=pt.find(v=>want==='female'?/female|mulher|maria|luciana|francisca/i.test(v.name):/male|homem|daniel|antonio|ricardo/i.test(v.name));if(chosen)u.voice=chosen;u.lang='pt-BR';u.rate=1.03;u.pitch=want==='female'?1.15:.88;u.volume=Number($('volume').value)/100;speechSynthesis.speak(u)}
+function play(key){stopAll();const btn=document.querySelector('[data-sound="'+key+'"]');if(btn)btn.classList.add('active');if(phrases[key]){speak(key);return}
+if(key==='horn'){tone(440,.65,'sawtooth',0,.24,390);tone(350,.65,'sawtooth',0,.16,330)}
+if(key==='truck'){tone(220,1.15,'sawtooth',0,.25,185);tone(277,1.15,'sawtooth',0,.2,230)}
+if(key==='short'){tone(520,.22,'square',0,.2,470)}
+if(key==='air'){tone(165,.9,'sawtooth',0,.25,130);tone(247,.9,'sawtooth',0,.18,196)}
+if(key==='siren'){for(let i=0;i<4;i++)tone(620,.35,'square',i*.38,.14,980)}
+stopTimer=setTimeout(stopAll,2400)}
+document.querySelectorAll('.sound').forEach(b=>b.addEventListener('click',()=>play(b.dataset.sound)));$('stop').onclick=stopAll;
+const quizItems=[['Buzina de carro','horn'],['Sirene','siren'],['Buzina de caminhão','truck'],['Buzina curta','short'],['Buzina a ar','air']];
+let answer=null,points=0;function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+$('quizStart').onclick=()=>{stopAll();const item=quizItems[Math.floor(Math.random()*quizItems.length)];answer=item;play(item[1]);$('quiz').textContent='Qual som você acabou de ouvir?';$('quizChoices').innerHTML='';shuffle(quizItems).slice(0,4).forEach(opt=>{const b=document.createElement('button');b.className='secondary';b.textContent=opt[0];b.onclick=()=>{if(!answer)return;if(opt[1]===answer[1]){points++;$('quiz').textContent='Acertou! ⭐ Pontos: '+points}else $('quiz').textContent='Quase! A resposta era: '+answer[0]+'. Pontos: '+points;answer=null;$('quizChoices').innerHTML='';const again=document.createElement('button');again.textContent='PRÓXIMA RODADA';again.onclick=()=>$('quizStart').click();$('quizChoices').appendChild(again)};$('quizChoices').appendChild(b)})};
+let readyAt=0,reflexTimer=null,reflexBest=null;
+$('reflexStart').onclick=()=>{clearTimeout(reflexTimer);$('reflexHit').disabled=true;$('reflex').textContent='Aguarde o sinal verde...';$('reflex').style.background='#fff3c4';readyAt=0;reflexTimer=setTimeout(()=>{readyAt=performance.now();$('reflex').textContent='🟢 AGORA!';$('reflex').style.background='#c9f7d7';$('reflexHit').disabled=false},1200+Math.random()*3000)};
+$('reflexHit').onclick=()=>{if(!readyAt){$('reflex').textContent='Ainda não! Espere o verde.';return}const t=Math.round(performance.now()-readyAt);reflexBest=reflexBest===null?t:Math.min(reflexBest,t);$('reflex').textContent='Seu tempo: '+t+' ms • Melhor: '+reflexBest+' ms';$('reflexHit').disabled=true;readyAt=0};
+</script></body></html>
